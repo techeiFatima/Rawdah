@@ -178,3 +178,6 @@ export function displaySnapshot(
   }
   return { ...s, stages, milestones, seedling };
 }
+
+/** sessionStorage key: element to highlight briefly when the garden next opens. */
+export const HIGHLIGHT_KEY = "rawdah:highlight";

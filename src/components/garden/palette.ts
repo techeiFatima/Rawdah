@@ -104,9 +104,9 @@ export const SEASON: Record<Season, SeasonPalette> = {
     fruitVisible: true,
   },
   winter: {
-    grassBack: "#bcc2ad",
-    grassFront: "#8f9880",
-    grassShade: "#737b65",
+    grassBack: "#b7c19c",
+    grassFront: "#8e9c70",
+    grassShade: "#6f7c58",
     foliage: ["#566a52", "#6f8268", "#8e9e86"],
     blossom: null,
     fruitVisible: false,

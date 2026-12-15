@@ -13,13 +13,13 @@ import { ELEMENTS } from "@/content/elements";
 import { useRawdah, type Preferences } from "@/lib/store";
 import { useNow, useT, useToday } from "@/lib/hooks";
 import { formatDate, pick } from "@/lib/i18n";
-import { careKey } from "@/lib/garden";
+import { careKey, HIGHLIGHT_KEY } from "@/lib/garden";
 import { isEvening } from "@/lib/date";
 import { refLabel, surahMeta } from "@/lib/quran";
 
 const TIME_CYCLE: Preferences["timeMode"][] = ["auto", "dawn", "day", "dusk", "night"];
 
-export const HIGHLIGHT_KEY = "rawdah:highlight";
+
 
 export function GardenView() {
   const { snap, env, prefs, labels } = useGarden();
@@ -178,16 +178,18 @@ function TodayCard() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 26 }}
-      className="glass absolute inset-x-3 bottom-28 mx-auto max-w-md rounded-[1.75rem] p-4 sm:inset-x-auto sm:start-6 sm:bottom-28 sm:w-[22rem] sm:p-5 lg:bottom-8"
+      className="glass absolute inset-x-3 top-24 mx-auto max-w-md rounded-[1.75rem] p-4 sm:inset-x-auto sm:start-6 sm:top-28 sm:w-[22rem] sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta-600">{t("gardenTodayTeaching")}</p>
           <h2 className="mt-1 font-display text-2xl font-semibold leading-tight text-olive-900">
             {pick(lesson.virtue, lang)}
-            <span className="font-arabic ms-2 text-xl text-gold-600" lang="ar">
-              {lesson.arabicTerm}
-            </span>
+            {lang === "en" && (
+              <span className="font-arabic ms-2 text-xl text-gold-600" lang="ar">
+                {lesson.arabicTerm}
+              </span>
+            )}
           </h2>
           <p className="text-sm text-ink-soft">
             {lang === "en" ? surah.name : surah.arabic} · {refLabel(lesson.ref)}
