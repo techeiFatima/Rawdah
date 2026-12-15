@@ -1,0 +1,25 @@
+{
+ "sources": {
+  "arabic": {
+   "file": "data/source/tanzil/quran-uthmani.txt",
+   "sha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326"
+  },
+  "en": {
+   "file": "data/source/tanzil/en.sahih.txt",
+   "sha256": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883"
+  },
+  "fa": {
+   "file": "data/source/tanzil/fa.makarem.txt",
+   "sha256": "62925b6a3412309914cc3329089e70ba75339a6a76ef560fdbe0354a021ba97b"
+  },
+  "chapters": {
+   "file": "data/source/quran-com/chapters.json",
+   "sha256": "fe0c776dfe671ea50d5dfe52b0b4a79988e66a32f60e794346ee348e96424b35"
+  }
+ },
+ "counts": {
+  "verses": 6236,
+  "surahs": 114,
+  "lessonVerses": 80
+ }
+}

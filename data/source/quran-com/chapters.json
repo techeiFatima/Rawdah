@@ -1,0 +1,1032 @@
+{
+ "_source": "https://api.quran.com/api/v4/chapters?language=en",
+ "_retrieved": "2026-12-15",
+ "chapters": [
+  {
+   "id": 1,
+   "name_simple": "Al-Fatihah",
+   "name_arabic": "الفاتحة",
+   "translated_name_en": "The Opener",
+   "verses_count": 7,
+   "revelation_place": "makkah",
+   "bismillah_pre": false
+  },
+  {
+   "id": 2,
+   "name_simple": "Al-Baqarah",
+   "name_arabic": "البقرة",
+   "translated_name_en": "The Cow",
+   "verses_count": 286,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 3,
+   "name_simple": "Ali 'Imran",
+   "name_arabic": "آل عمران",
+   "translated_name_en": "Family of Imran",
+   "verses_count": 200,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 4,
+   "name_simple": "An-Nisa",
+   "name_arabic": "النساء",
+   "translated_name_en": "The Women",
+   "verses_count": 176,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 5,
+   "name_simple": "Al-Ma'idah",
+   "name_arabic": "المائدة",
+   "translated_name_en": "The Table Spread",
+   "verses_count": 120,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 6,
+   "name_simple": "Al-An'am",
+   "name_arabic": "الأنعام",
+   "translated_name_en": "The Cattle",
+   "verses_count": 165,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 7,
+   "name_simple": "Al-A'raf",
+   "name_arabic": "الأعراف",
+   "translated_name_en": "The Heights",
+   "verses_count": 206,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 8,
+   "name_simple": "Al-Anfal",
+   "name_arabic": "الأنفال",
+   "translated_name_en": "The Spoils of War",
+   "verses_count": 75,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 9,
+   "name_simple": "At-Tawbah",
+   "name_arabic": "التوبة",
+   "translated_name_en": "The Repentance",
+   "verses_count": 129,
+   "revelation_place": "madinah",
+   "bismillah_pre": false
+  },
+  {
+   "id": 10,
+   "name_simple": "Yunus",
+   "name_arabic": "يونس",
+   "translated_name_en": "Jonah",
+   "verses_count": 109,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 11,
+   "name_simple": "Hud",
+   "name_arabic": "هود",
+   "translated_name_en": "Hud",
+   "verses_count": 123,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 12,
+   "name_simple": "Yusuf",
+   "name_arabic": "يوسف",
+   "translated_name_en": "Joseph",
+   "verses_count": 111,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 13,
+   "name_simple": "Ar-Ra'd",
+   "name_arabic": "الرعد",
+   "translated_name_en": "The Thunder",
+   "verses_count": 43,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 14,
+   "name_simple": "Ibrahim",
+   "name_arabic": "ابراهيم",
+   "translated_name_en": "Abraham",
+   "verses_count": 52,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 15,
+   "name_simple": "Al-Hijr",
+   "name_arabic": "الحجر",
+   "translated_name_en": "The Rocky Tract",
+   "verses_count": 99,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 16,
+   "name_simple": "An-Nahl",
+   "name_arabic": "النحل",
+   "translated_name_en": "The Bee",
+   "verses_count": 128,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 17,
+   "name_simple": "Al-Isra",
+   "name_arabic": "الإسراء",
+   "translated_name_en": "The Night Journey",
+   "verses_count": 111,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 18,
+   "name_simple": "Al-Kahf",
+   "name_arabic": "الكهف",
+   "translated_name_en": "The Cave",
+   "verses_count": 110,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 19,
+   "name_simple": "Maryam",
+   "name_arabic": "مريم",
+   "translated_name_en": "Mary",
+   "verses_count": 98,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 20,
+   "name_simple": "Taha",
+   "name_arabic": "طه",
+   "translated_name_en": "Ta-Ha",
+   "verses_count": 135,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 21,
+   "name_simple": "Al-Anbya",
+   "name_arabic": "الأنبياء",
+   "translated_name_en": "The Prophets",
+   "verses_count": 112,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 22,
+   "name_simple": "Al-Hajj",
+   "name_arabic": "الحج",
+   "translated_name_en": "The Pilgrimage",
+   "verses_count": 78,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 23,
+   "name_simple": "Al-Mu'minun",
+   "name_arabic": "المؤمنون",
+   "translated_name_en": "The Believers",
+   "verses_count": 118,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 24,
+   "name_simple": "An-Nur",
+   "name_arabic": "النور",
+   "translated_name_en": "The Light",
+   "verses_count": 64,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 25,
+   "name_simple": "Al-Furqan",
+   "name_arabic": "الفرقان",
+   "translated_name_en": "The Criterion",
+   "verses_count": 77,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 26,
+   "name_simple": "Ash-Shu'ara",
+   "name_arabic": "الشعراء",
+   "translated_name_en": "The Poets",
+   "verses_count": 227,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 27,
+   "name_simple": "An-Naml",
+   "name_arabic": "النمل",
+   "translated_name_en": "The Ant",
+   "verses_count": 93,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 28,
+   "name_simple": "Al-Qasas",
+   "name_arabic": "القصص",
+   "translated_name_en": "The Stories",
+   "verses_count": 88,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 29,
+   "name_simple": "Al-'Ankabut",
+   "name_arabic": "العنكبوت",
+   "translated_name_en": "The Spider",
+   "verses_count": 69,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 30,
+   "name_simple": "Ar-Rum",
+   "name_arabic": "الروم",
+   "translated_name_en": "The Romans",
+   "verses_count": 60,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 31,
+   "name_simple": "Luqman",
+   "name_arabic": "لقمان",
+   "translated_name_en": "Luqman",
+   "verses_count": 34,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 32,
+   "name_simple": "As-Sajdah",
+   "name_arabic": "السجدة",
+   "translated_name_en": "The Prostration",
+   "verses_count": 30,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 33,
+   "name_simple": "Al-Ahzab",
+   "name_arabic": "الأحزاب",
+   "translated_name_en": "The Combined Forces",
+   "verses_count": 73,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 34,
+   "name_simple": "Saba",
+   "name_arabic": "سبإ",
+   "translated_name_en": "Sheba",
+   "verses_count": 54,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 35,
+   "name_simple": "Fatir",
+   "name_arabic": "فاطر",
+   "translated_name_en": "Originator",
+   "verses_count": 45,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 36,
+   "name_simple": "Ya-Sin",
+   "name_arabic": "يس",
+   "translated_name_en": "Ya Sin",
+   "verses_count": 83,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 37,
+   "name_simple": "As-Saffat",
+   "name_arabic": "الصافات",
+   "translated_name_en": "Those who set the Ranks",
+   "verses_count": 182,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 38,
+   "name_simple": "Sad",
+   "name_arabic": "ص",
+   "translated_name_en": "The Letter \"Saad\"",
+   "verses_count": 88,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 39,
+   "name_simple": "Az-Zumar",
+   "name_arabic": "الزمر",
+   "translated_name_en": "The Troops",
+   "verses_count": 75,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 40,
+   "name_simple": "Ghafir",
+   "name_arabic": "غافر",
+   "translated_name_en": "The Forgiver",
+   "verses_count": 85,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 41,
+   "name_simple": "Fussilat",
+   "name_arabic": "فصلت",
+   "translated_name_en": "Explained in Detail",
+   "verses_count": 54,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 42,
+   "name_simple": "Ash-Shuraa",
+   "name_arabic": "الشورى",
+   "translated_name_en": "The Consultation",
+   "verses_count": 53,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 43,
+   "name_simple": "Az-Zukhruf",
+   "name_arabic": "الزخرف",
+   "translated_name_en": "The Ornaments of Gold",
+   "verses_count": 89,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 44,
+   "name_simple": "Ad-Dukhan",
+   "name_arabic": "الدخان",
+   "translated_name_en": "The Smoke",
+   "verses_count": 59,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 45,
+   "name_simple": "Al-Jathiyah",
+   "name_arabic": "الجاثية",
+   "translated_name_en": "The Crouching",
+   "verses_count": 37,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 46,
+   "name_simple": "Al-Ahqaf",
+   "name_arabic": "الأحقاف",
+   "translated_name_en": "The Wind-Curved Sandhills",
+   "verses_count": 35,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 47,
+   "name_simple": "Muhammad",
+   "name_arabic": "محمد",
+   "translated_name_en": "Muhammad",
+   "verses_count": 38,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 48,
+   "name_simple": "Al-Fath",
+   "name_arabic": "الفتح",
+   "translated_name_en": "The Victory",
+   "verses_count": 29,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 49,
+   "name_simple": "Al-Hujurat",
+   "name_arabic": "الحجرات",
+   "translated_name_en": "The Rooms",
+   "verses_count": 18,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 50,
+   "name_simple": "Qaf",
+   "name_arabic": "ق",
+   "translated_name_en": "The Letter \"Qaf\"",
+   "verses_count": 45,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 51,
+   "name_simple": "Adh-Dhariyat",
+   "name_arabic": "الذاريات",
+   "translated_name_en": "The Winnowing Winds",
+   "verses_count": 60,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 52,
+   "name_simple": "At-Tur",
+   "name_arabic": "الطور",
+   "translated_name_en": "The Mount",
+   "verses_count": 49,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 53,
+   "name_simple": "An-Najm",
+   "name_arabic": "النجم",
+   "translated_name_en": "The Star",
+   "verses_count": 62,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 54,
+   "name_simple": "Al-Qamar",
+   "name_arabic": "القمر",
+   "translated_name_en": "The Moon",
+   "verses_count": 55,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 55,
+   "name_simple": "Ar-Rahman",
+   "name_arabic": "الرحمن",
+   "translated_name_en": "The Beneficent",
+   "verses_count": 78,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 56,
+   "name_simple": "Al-Waqi'ah",
+   "name_arabic": "الواقعة",
+   "translated_name_en": "The Inevitable",
+   "verses_count": 96,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 57,
+   "name_simple": "Al-Hadid",
+   "name_arabic": "الحديد",
+   "translated_name_en": "The Iron",
+   "verses_count": 29,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 58,
+   "name_simple": "Al-Mujadila",
+   "name_arabic": "المجادلة",
+   "translated_name_en": "The Pleading Woman",
+   "verses_count": 22,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 59,
+   "name_simple": "Al-Hashr",
+   "name_arabic": "الحشر",
+   "translated_name_en": "The Exile",
+   "verses_count": 24,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 60,
+   "name_simple": "Al-Mumtahanah",
+   "name_arabic": "الممتحنة",
+   "translated_name_en": "She that is to be examined",
+   "verses_count": 13,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 61,
+   "name_simple": "As-Saf",
+   "name_arabic": "الصف",
+   "translated_name_en": "The Ranks",
+   "verses_count": 14,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 62,
+   "name_simple": "Al-Jumu'ah",
+   "name_arabic": "الجمعة",
+   "translated_name_en": "The Congregation, Friday",
+   "verses_count": 11,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 63,
+   "name_simple": "Al-Munafiqun",
+   "name_arabic": "المنافقون",
+   "translated_name_en": "The Hypocrites",
+   "verses_count": 11,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 64,
+   "name_simple": "At-Taghabun",
+   "name_arabic": "التغابن",
+   "translated_name_en": "The Mutual Disillusion",
+   "verses_count": 18,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 65,
+   "name_simple": "At-Talaq",
+   "name_arabic": "الطلاق",
+   "translated_name_en": "The Divorce",
+   "verses_count": 12,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 66,
+   "name_simple": "At-Tahrim",
+   "name_arabic": "التحريم",
+   "translated_name_en": "The Prohibition",
+   "verses_count": 12,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 67,
+   "name_simple": "Al-Mulk",
+   "name_arabic": "الملك",
+   "translated_name_en": "The Sovereignty",
+   "verses_count": 30,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 68,
+   "name_simple": "Al-Qalam",
+   "name_arabic": "القلم",
+   "translated_name_en": "The Pen",
+   "verses_count": 52,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 69,
+   "name_simple": "Al-Haqqah",
+   "name_arabic": "الحاقة",
+   "translated_name_en": "The Reality",
+   "verses_count": 52,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 70,
+   "name_simple": "Al-Ma'arij",
+   "name_arabic": "المعارج",
+   "translated_name_en": "The Ascending Stairways",
+   "verses_count": 44,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 71,
+   "name_simple": "Nuh",
+   "name_arabic": "نوح",
+   "translated_name_en": "Noah",
+   "verses_count": 28,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 72,
+   "name_simple": "Al-Jinn",
+   "name_arabic": "الجن",
+   "translated_name_en": "The Jinn",
+   "verses_count": 28,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 73,
+   "name_simple": "Al-Muzzammil",
+   "name_arabic": "المزمل",
+   "translated_name_en": "The Enshrouded One",
+   "verses_count": 20,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 74,
+   "name_simple": "Al-Muddaththir",
+   "name_arabic": "المدثر",
+   "translated_name_en": "The Cloaked One",
+   "verses_count": 56,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 75,
+   "name_simple": "Al-Qiyamah",
+   "name_arabic": "القيامة",
+   "translated_name_en": "The Resurrection",
+   "verses_count": 40,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 76,
+   "name_simple": "Al-Insan",
+   "name_arabic": "الانسان",
+   "translated_name_en": "The Man",
+   "verses_count": 31,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 77,
+   "name_simple": "Al-Mursalat",
+   "name_arabic": "المرسلات",
+   "translated_name_en": "The Emissaries",
+   "verses_count": 50,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 78,
+   "name_simple": "An-Naba",
+   "name_arabic": "النبإ",
+   "translated_name_en": "The Tidings",
+   "verses_count": 40,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 79,
+   "name_simple": "An-Nazi'at",
+   "name_arabic": "النازعات",
+   "translated_name_en": "Those who drag forth",
+   "verses_count": 46,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 80,
+   "name_simple": "'Abasa",
+   "name_arabic": "عبس",
+   "translated_name_en": "He Frowned",
+   "verses_count": 42,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 81,
+   "name_simple": "At-Takwir",
+   "name_arabic": "التكوير",
+   "translated_name_en": "The Overthrowing",
+   "verses_count": 29,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 82,
+   "name_simple": "Al-Infitar",
+   "name_arabic": "الإنفطار",
+   "translated_name_en": "The Cleaving",
+   "verses_count": 19,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 83,
+   "name_simple": "Al-Mutaffifin",
+   "name_arabic": "المطففين",
+   "translated_name_en": "The Defrauding",
+   "verses_count": 36,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 84,
+   "name_simple": "Al-Inshiqaq",
+   "name_arabic": "الإنشقاق",
+   "translated_name_en": "The Sundering",
+   "verses_count": 25,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 85,
+   "name_simple": "Al-Buruj",
+   "name_arabic": "البروج",
+   "translated_name_en": "The Mansions of the Stars",
+   "verses_count": 22,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 86,
+   "name_simple": "At-Tariq",
+   "name_arabic": "الطارق",
+   "translated_name_en": "The Nightcommer",
+   "verses_count": 17,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 87,
+   "name_simple": "Al-A'la",
+   "name_arabic": "الأعلى",
+   "translated_name_en": "The Most High",
+   "verses_count": 19,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 88,
+   "name_simple": "Al-Ghashiyah",
+   "name_arabic": "الغاشية",
+   "translated_name_en": "The Overwhelming",
+   "verses_count": 26,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 89,
+   "name_simple": "Al-Fajr",
+   "name_arabic": "الفجر",
+   "translated_name_en": "The Dawn",
+   "verses_count": 30,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 90,
+   "name_simple": "Al-Balad",
+   "name_arabic": "البلد",
+   "translated_name_en": "The City",
+   "verses_count": 20,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 91,
+   "name_simple": "Ash-Shams",
+   "name_arabic": "الشمس",
+   "translated_name_en": "The Sun",
+   "verses_count": 15,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 92,
+   "name_simple": "Al-Layl",
+   "name_arabic": "الليل",
+   "translated_name_en": "The Night",
+   "verses_count": 21,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 93,
+   "name_simple": "Ad-Duhaa",
+   "name_arabic": "الضحى",
+   "translated_name_en": "The Morning Hours",
+   "verses_count": 11,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 94,
+   "name_simple": "Ash-Sharh",
+   "name_arabic": "الشرح",
+   "translated_name_en": "The Relief",
+   "verses_count": 8,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 95,
+   "name_simple": "At-Tin",
+   "name_arabic": "التين",
+   "translated_name_en": "The Fig",
+   "verses_count": 8,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 96,
+   "name_simple": "Al-'Alaq",
+   "name_arabic": "العلق",
+   "translated_name_en": "The Clot",
+   "verses_count": 19,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 97,
+   "name_simple": "Al-Qadr",
+   "name_arabic": "القدر",
+   "translated_name_en": "The Power",
+   "verses_count": 5,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 98,
+   "name_simple": "Al-Bayyinah",
+   "name_arabic": "البينة",
+   "translated_name_en": "The Clear Proof",
+   "verses_count": 8,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 99,
+   "name_simple": "Az-Zalzalah",
+   "name_arabic": "الزلزلة",
+   "translated_name_en": "The Earthquake",
+   "verses_count": 8,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 100,
+   "name_simple": "Al-'Adiyat",
+   "name_arabic": "العاديات",
+   "translated_name_en": "The Courser",
+   "verses_count": 11,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 101,
+   "name_simple": "Al-Qari'ah",
+   "name_arabic": "القارعة",
+   "translated_name_en": "The Calamity",
+   "verses_count": 11,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 102,
+   "name_simple": "At-Takathur",
+   "name_arabic": "التكاثر",
+   "translated_name_en": "The Rivalry in world increase",
+   "verses_count": 8,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 103,
+   "name_simple": "Al-'Asr",
+   "name_arabic": "العصر",
+   "translated_name_en": "The Declining Day",
+   "verses_count": 3,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 104,
+   "name_simple": "Al-Humazah",
+   "name_arabic": "الهمزة",
+   "translated_name_en": "The Traducer",
+   "verses_count": 9,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 105,
+   "name_simple": "Al-Fil",
+   "name_arabic": "الفيل",
+   "translated_name_en": "The Elephant",
+   "verses_count": 5,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 106,
+   "name_simple": "Quraysh",
+   "name_arabic": "قريش",
+   "translated_name_en": "Quraysh",
+   "verses_count": 4,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 107,
+   "name_simple": "Al-Ma'un",
+   "name_arabic": "الماعون",
+   "translated_name_en": "The Small kindnesses",
+   "verses_count": 7,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 108,
+   "name_simple": "Al-Kawthar",
+   "name_arabic": "الكوثر",
+   "translated_name_en": "The Abundance",
+   "verses_count": 3,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 109,
+   "name_simple": "Al-Kafirun",
+   "name_arabic": "الكافرون",
+   "translated_name_en": "The Disbelievers",
+   "verses_count": 6,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 110,
+   "name_simple": "An-Nasr",
+   "name_arabic": "النصر",
+   "translated_name_en": "The Divine Support",
+   "verses_count": 3,
+   "revelation_place": "madinah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 111,
+   "name_simple": "Al-Masad",
+   "name_arabic": "المسد",
+   "translated_name_en": "The Palm Fiber",
+   "verses_count": 5,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 112,
+   "name_simple": "Al-Ikhlas",
+   "name_arabic": "الإخلاص",
+   "translated_name_en": "The Sincerity",
+   "verses_count": 4,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 113,
+   "name_simple": "Al-Falaq",
+   "name_arabic": "الفلق",
+   "translated_name_en": "The Daybreak",
+   "verses_count": 5,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  },
+  {
+   "id": 114,
+   "name_simple": "An-Nas",
+   "name_arabic": "الناس",
+   "translated_name_en": "Mankind",
+   "verses_count": 6,
+   "revelation_place": "makkah",
+   "bismillah_pre": true
+  }
+ ]
+}

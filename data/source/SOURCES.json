@@ -1,0 +1,36 @@
+{
+  "_comment": "Pinned checksums of the verbatim source files. The validator fails if a file changes. Re-pin only after re-downloading from the official source.",
+  "files": {
+    "tanzil/quran-uthmani.txt": {
+      "name": "Tanzil Quran Text (Uthmani, Version 1.1)",
+      "url": "https://tanzil.net/download/",
+      "download": "https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=true&tatweel=true&quranType=uthmani&outType=txt-2&agree=true",
+      "retrieved": "2026-12-15",
+      "license": "Creative Commons Attribution 3.0 — verbatim copies only; changing the text is not allowed; source must be credited with a link to tanzil.net",
+      "sha256": "7f30c647331a61100ebf24a80507dc0fcdd9f2df97f1312b5b2dfcb982a7f326"
+    },
+    "tanzil/en.sahih.txt": {
+      "name": "Saheeh International (English)",
+      "url": "https://tanzil.net/trans/",
+      "download": "https://tanzil.net/trans/?transID=en.sahih&type=txt-2",
+      "retrieved": "2026-12-15",
+      "license": "Distributed by Tanzil for non-commercial use; permission from the publisher is required for other uses — confirm before public release",
+      "sha256": "a1778a1a56695d9b59ae910809ec46d9f4a55f05961de51cd56e6ebcf9040883"
+    },
+    "tanzil/fa.makarem.txt": {
+      "name": "Naser Makarem Shirazi (Persian)",
+      "url": "https://tanzil.net/trans/",
+      "download": "https://tanzil.net/trans/?transID=fa.makarem&type=txt-2",
+      "retrieved": "2026-12-15",
+      "license": "Distributed by Tanzil for non-commercial use; permission from the publisher is required for other uses — confirm before public release",
+      "sha256": "62925b6a3412309914cc3329089e70ba75339a6a76ef560fdbe0354a021ba97b"
+    },
+    "quran-com/chapters.json": {
+      "name": "Surah metadata (names, verse counts)",
+      "url": "https://api.quran.com/api/v4/chapters?language=en",
+      "retrieved": "2026-12-15",
+      "license": "Quran.com API (Quran Foundation); used for surah names and verse counts only",
+      "sha256": "fe0c776dfe671ea50d5dfe52b0b4a79988e66a32f60e794346ee348e96424b35"
+    }
+  }
+}
