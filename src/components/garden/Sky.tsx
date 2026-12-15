@@ -1,6 +1,7 @@
 import { memo } from "react";
 import type { TimeOfDay } from "@/lib/date";
 import { SKY, rng } from "./palette";
+import { Citadel, HorizonGlow, MilkyWay } from "./Majesty";
 
 const SUN_POS: Record<TimeOfDay, [number, number]> = {
   dawn: [1260, 430],
@@ -72,6 +73,7 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
 
       <rect width="1600" height="620" fill="url(#sky-grad)" />
 
+      {time === "night" && !rain && <MilkyWay />}
       {time === "night" && (
         <g>
           {stars.map((st, i) => (
@@ -113,6 +115,7 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
         ))}
       </g>
 
+      {!rain && <HorizonGlow time={time} />}
       {/* Distant mountains */}
       <path
         d="M0 410 C60 380 110 350 170 362 C240 376 280 320 350 318 C420 316 460 372 540 368 C620 364 660 326 740 330 C820 334 860 378 950 372 C1040 366 1080 318 1160 316 C1240 314 1290 356 1370 352 C1450 348 1520 330 1600 338 L1600 560 L0 560 Z"
@@ -123,6 +126,7 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
         fill={p.farHill}
         opacity="0.55"
       />
+      <Citadel time={time} />
       <path
         d="M0 470 C160 420 300 455 420 440 C560 420 660 470 800 455 C960 438 1060 470 1200 445 C1340 420 1460 458 1600 440 L1600 560 L0 560 Z"
         fill="url(#mid-hill)"

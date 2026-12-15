@@ -6,7 +6,7 @@ import { BookOpen, Check, HandHeart, Lightbulb, Moon, Sprout } from "lucide-reac
 import { ELEMENTS, ELEMENT_ORDER } from "@/content/elements";
 import type { ElementKey, Lang } from "@/content/types";
 import { ElementGlyph } from "@/components/ElementGlyph";
-import { Button, Emblem } from "@/components/ui";
+import { Button, Emblem, Shamsa } from "@/components/ui";
 import { useRawdah, type TranslationPref } from "@/lib/store";
 import { useT } from "@/lib/hooks";
 import { LANGS, pick } from "@/lib/i18n";
@@ -91,8 +91,11 @@ function LanguageStep({ onNext }: { onNext: () => void }) {
   const choose = (l: Lang) => setPrefs({ language: l, translation: DEFAULT_TRANSLATION[l] });
   return (
     <div className="text-center">
-      <GrowingGarden />
-      <h1 className="mt-4 font-display text-5xl font-semibold text-olive-900">{t("appName")}</h1>
+      <div className="relative isolate">
+        <Shamsa className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 opacity-40" />
+        <GrowingGarden />
+      </div>
+      <h1 className="gold-text mt-4 font-display text-6xl font-semibold">{t("appName")}</h1>
       <p lang="ar" className="font-arabic text-2xl text-gold-600">
         روضة
       </p>

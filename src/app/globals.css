@@ -274,3 +274,74 @@ html[dir="rtl"] .font-display {
 .no-scrollbar {
   scrollbar-width: none;
 }
+
+/* Majesty: light rays and rising motes */
+@keyframes rays {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.g-rays { animation: rays 9s ease-in-out infinite; }
+@keyframes mote {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.7; }
+  100% { transform: translate(24px, -160px); opacity: 0; }
+}
+.g-mote { animation: mote linear infinite; opacity: 0.6; }
+
+/* ---------------------------------------------------------------------------
+   Illumination (tazhib-inspired): gilded frames and star patterns. Original. */
+:root {
+  --girih: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e2c47f' stroke-width='1.1'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3Cpath d='M24 9.9V0M24 38.1V48M9.9 24H0M38.1 24H48M0 10V0h10M38 0h10v10M48 38v10H38M10 48H0V38'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='2.6' fill='%23e2c47f'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%23e2c47f'/%3E%3Ccircle cx='48' cy='0' r='2' fill='%23e2c47f'/%3E%3Ccircle cx='0' cy='48' r='2' fill='%23e2c47f'/%3E%3Ccircle cx='48' cy='48' r='2' fill='%23e2c47f'/%3E%3C/svg%3E");
+}
+
+.illuminated {
+  position: relative;
+  padding: 12px;
+  border-radius: 2.25rem;
+  background: var(--girih) center / 40px 40px, radial-gradient(circle at 50% 0%, #2f6f6a, #1d4744 70%);
+  box-shadow:
+    0 0 0 2px #c49a45,
+    0 0 0 5px #f4e6bf,
+    0 0 0 6.5px #a8822e,
+    0 40px 70px -40px rgba(31, 39, 21, 0.75);
+}
+@media (min-width: 640px) {
+  .illuminated { padding: 18px; }
+}
+.illuminated-inner {
+  position: relative;
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(244, 230, 191, 0.9), transparent 60%),
+    linear-gradient(180deg, #fbf6e9, #f3e9cf);
+  box-shadow:
+    inset 0 0 0 1.5px #c49a45,
+    inset 0 0 0 6px #fbf6e9,
+    inset 0 0 0 7px #e2c47f;
+}
+
+/* Gold rule with a centred diamond */
+.gilded-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c49a45 20%, #e2c47f 50%, #c49a45 80%, transparent);
+}
+
+/* Slow turning of the radiant medallion */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.g-spin-slow { animation: spin-slow 120s linear infinite; transform-origin: 50% 50%; }
+
+/* Faint star pattern over page headers */
+.girih-veil {
+  background: var(--girih) center / 56px 56px;
+  opacity: 0.22;
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.5) 55%, transparent 100%);
+}
+
+/* Shimmer for gilded text */
+.gold-text {
+  background: linear-gradient(100deg, #8f6a1f, #c49a45 30%, #f4e0a0 50%, #c49a45 70%, #8f6a1f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

@@ -12,7 +12,7 @@ import { isEvening } from "@/lib/date";
 import { lessonContextVerses, lessonMainVerses, quranComUrl, refLabel, surahMeta, tanzilUrl, BASMALA } from "@/lib/quran";
 import { useGrowthFeedback } from "./Growth";
 import { Basmala, VerseBlock } from "./quran/Verse";
-import { Badge, Button, Ornament } from "./ui";
+import { Badge, Button, Ornament, Shamsa } from "./ui";
 
 type Mode = "today" | "revisit" | "later";
 
@@ -52,7 +52,8 @@ export function LessonView({ lesson, mode, kicker }: { lesson: Lesson; mode: Mod
   return (
     <article className="mx-auto max-w-3xl px-4 pb-10 sm:px-6">
       {/* Title */}
-      <header className="pt-8 text-center sm:pt-12">
+      <header className="relative isolate pt-8 text-center sm:pt-12">
+        <Shamsa className="pointer-events-none absolute left-1/2 top-2 -z-10 h-64 w-64 -translate-x-1/2 opacity-35 sm:h-80 sm:w-80" />
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-terracotta-600">{kicker}</p>
         <h1 className="mt-3 font-display text-5xl font-semibold text-olive-900 sm:text-6xl">{pick(lesson.virtue, lang)}</h1>
         {lang === "en" && (
@@ -74,7 +75,8 @@ export function LessonView({ lesson, mode, kicker }: { lesson: Lesson; mode: Mod
       )}
 
       {/* The verse */}
-      <section aria-labelledby="verse-h" className="parchment mt-8 rounded-[2rem] px-2 py-6 sm:px-6">
+      <section aria-labelledby="verse-h" className="illuminated mt-10">
+        <div className="illuminated-inner px-2 py-6 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-3">
           <h2 id="verse-h" className="font-display text-xl font-semibold text-olive-800">
             {main.length > 1 ? t("theVerses") : t("theVerse")}
@@ -113,6 +115,7 @@ export function LessonView({ lesson, mode, kicker }: { lesson: Lesson; mode: Mod
           </Link>
         </div>
         <p className="mt-3 px-4 text-xs text-ink-soft">{t("sourceLine")}</p>
+        </div>
       </section>
 
       {interactive && (

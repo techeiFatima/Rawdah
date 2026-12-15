@@ -93,7 +93,8 @@ export function SurahReader({ n }: { n: number }) {
         </section>
       )}
 
-      <div className="parchment mt-6 rounded-[2rem] px-1 py-5 sm:px-4">
+      <div className="illuminated mt-8">
+      <div className="illuminated-inner px-1 py-5 sm:px-4">
         <Ornament className="mb-2" />
         {error && <p className="px-4 text-terracotta-700">{t("surahError")}</p>}
         {!file && !error && (
@@ -118,6 +119,7 @@ export function SurahReader({ n }: { n: number }) {
             ))}
           </>
         )}
+      </div>
       </div>
       <p className="mt-4 text-center text-xs text-ink-soft">{t("sourceLine")}</p>
     </article>

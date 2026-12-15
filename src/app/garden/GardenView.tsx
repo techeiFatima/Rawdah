@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Check, CloudRain, CloudSun, Moon, Palette, Sun, Sunrise, Sunset } from "lucide-react";
+import { Check, ChevronDown, CloudRain, CloudSun, Moon, Palette, Sun, Sunrise, Sunset } from "lucide-react";
 import { GardenScene, type GardenTarget } from "@/components/garden/GardenScene";
 import { useGarden } from "@/components/useGarden";
 import { GardenSettings } from "@/components/GardenSettings";
@@ -157,6 +157,16 @@ function TodayCard() {
   const care = useRawdah((s) => s.care);
   const { t, lang } = useT();
   const lesson = lessonId ? LESSONS_BY_ID[lessonId] : undefined;
+  // The card can be folded away to see the whole garden (remembered for this visit).
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    if (sessionStorage.getItem("rawdah:card") === "1") setTimeout(() => setCollapsed(true), 0);
+  }, []);
+  const toggle = () =>
+    setCollapsed((c) => {
+      sessionStorage.setItem("rawdah:card", c ? "0" : "1");
+      return !c;
+    });
 
   const status = useMemo(() => {
     if (!lesson) return { read: false, practised: false, reflected: false };
@@ -178,7 +188,7 @@ function TodayCard() {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.3, type: "spring", stiffness: 200, damping: 26 }}
-      className="glass absolute inset-x-3 top-24 mx-auto max-w-md rounded-[1.75rem] p-4 sm:inset-x-auto sm:start-6 sm:top-28 sm:w-[22rem] sm:p-5"
+      className="glass absolute inset-x-3 bottom-28 mx-auto max-w-md rounded-[1.75rem] p-4 sm:inset-x-auto sm:bottom-auto sm:start-6 sm:top-28 sm:w-[22rem] sm:p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
@@ -195,7 +205,18 @@ function TodayCard() {
             {lang === "en" ? surah.name : surah.arabic} · {refLabel(lesson.ref)}
           </p>
         </div>
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={!collapsed}
+          aria-controls="today-card-body"
+          aria-label={t("gardenTodayTeaching")}
+          className="-me-1 -mt-1 rounded-full p-1.5 text-olive-700 hover:bg-ivory"
+        >
+          <ChevronDown className={`h-5 w-5 transition-transform ${collapsed ? "rotate-180" : ""}`} aria-hidden />
+        </button>
       </div>
+      <div id="today-card-body" hidden={collapsed}>
       <ol className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-soft">
         {[
           [status.read, t("obLoopRead")],
@@ -230,6 +251,7 @@ function TodayCard() {
           )}
         </div>
       )}
+      </div>
     </motion.section>
   );
 }

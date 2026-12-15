@@ -17,6 +17,44 @@ export function Emblem({ className }: { className?: string }) {
   );
 }
 
+/**
+ * A radiant gilded medallion (inspired by the shamsa of illuminated books).
+ * Decorative only; turns very slowly unless motion is reduced.
+ */
+export function Shamsa({ className = "" }: { className?: string }) {
+  const rays = Array.from({ length: 32 }, (_, i) => i);
+  return (
+    <svg viewBox="-100 -100 200 200" className={className} aria-hidden>
+      <defs>
+        <radialGradient id="shamsa-glow">
+          <stop offset="0" stopColor="#f4e0a0" stopOpacity="0.9" />
+          <stop offset="0.55" stopColor="#f4e6bf" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#f4e6bf" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle r="100" fill="url(#shamsa-glow)" />
+      <g className="g-spin-slow">
+        {rays.map((i) => (
+          <path
+            key={i}
+            d={i % 2 ? "M-3 -56 L0 -92 L3 -56 Z" : "M-5 -54 L0 -78 L5 -54 Z"}
+            fill={i % 2 ? "#c49a45" : "#2f6f6a"}
+            opacity={i % 2 ? 0.75 : 0.55}
+            transform={`rotate(${(i * 360) / rays.length})`}
+          />
+        ))}
+      </g>
+      <g fill="none" stroke="#c49a45" strokeWidth="1.6">
+        <circle r="54" />
+        <circle r="49" strokeWidth="0.8" />
+        <rect x="-32" y="-32" width="64" height="64" />
+        <rect x="-32" y="-32" width="64" height="64" transform="rotate(45)" />
+      </g>
+      <circle r="47" fill="#fbf6e9" opacity="0.55" />
+    </svg>
+  );
+}
+
 export function Ornament({ className = "" }: { className?: string }) {
   return (
     <div className={`ornament ${className}`} aria-hidden>
@@ -29,6 +67,7 @@ export function PageHeader({ title, subtitle, children }: { title: string; subti
   return (
     <header className="relative overflow-hidden">
       <HeaderBand />
+      <div className="girih-veil pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-3xl px-5 pb-6 pt-10 sm:pt-14">
         <h1 className="font-display text-4xl font-semibold leading-tight text-olive-900 sm:text-5xl">{title}</h1>
         {subtitle && <p className="mt-2 max-w-xl text-base text-ink-soft sm:text-lg">{subtitle}</p>}
@@ -52,6 +91,11 @@ function HeaderBand() {
       <circle cx="1010" cy="70" r="90" fill="#f4e0a8" opacity="0.45" />
       <path d="M0 170 C200 130 380 160 560 145 C760 128 900 168 1200 140 L1200 220 L0 220 Z" fill="#dfe3c8" />
       <path d="M0 196 C240 176 420 200 640 188 C860 176 1000 204 1200 186 L1200 220 L0 220 Z" fill="#cdd5b2" />
+      {/* A distant gilded arch, framing the sun */}
+      <g transform="translate(1010 0)" opacity="0.55">
+        <path d="M-70 220 V110 Q-70 40 0 18 Q70 40 70 110 V220" fill="none" stroke="#c49a45" strokeWidth="2.5" />
+        <path d="M-58 220 V114 Q-58 52 0 32 Q58 52 58 114 V220" fill="none" stroke="#c49a45" strokeWidth="1" />
+      </g>
       {[860, 900, 1120, 70].map((x, i) => (
         <ellipse key={x} cx={x} cy={170 - (i % 2) * 4} rx="9" ry={30 + (i % 3) * 6} fill="#9fae86" opacity="0.75" />
       ))}

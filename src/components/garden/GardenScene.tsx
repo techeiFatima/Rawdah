@@ -1,4 +1,5 @@
 "use client";
+import { LightMotes, SunRays, Vignette } from "./Majesty";
 import { memo, type KeyboardEvent, type ReactNode } from "react";
 import type { ElementKey } from "@/content/types";
 import type { GardenSnapshot } from "@/lib/garden";
@@ -480,6 +481,8 @@ export const GardenScene = memo(function GardenScene({
       {showDayLife && <Butterflies count={Math.min(8, 1 + flowering)} />}
       {!rain && <Birds flocks={m.has("birds") ? 3 : 1} time={time} />}
       <DriftingLeaves season={season} />
+      {!rain && <SunRays time={time} />}
+      {!rain && time !== "night" && <LightMotes time={time} />}
 
       {/* Time-of-day light */}
       {sky.tintOpacity > 0 && <rect width="1600" height="1000" fill={sky.tint} opacity={sky.tintOpacity} pointerEvents="none" />}
@@ -494,6 +497,7 @@ export const GardenScene = memo(function GardenScene({
       )}
       {time === "night" && season !== "winter" && <Fireflies />}
       <Weather rain={rain} season={season} />
+      <Vignette time={time} />
     </svg>
   );
 });
