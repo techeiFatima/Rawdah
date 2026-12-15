@@ -27,6 +27,13 @@ npm run build && npm run test:e2e   # browser tests against the production build
 
 If Playwright's own browser is not installed, set `CHROMIUM_PATH` to an existing Chromium binary.
 
+### Static copy on GitHub Pages
+
+`.github/workflows/pages.yml` builds a static export (`PAGES_BASE_PATH=/Rawdah npm run build`
+writes it to `out/`) and deploys it on every push. Enable it once under
+**Settings → Pages → Source: GitHub Actions**. The static build turns off Cache Components,
+which Next.js does not yet support with static export; the app works the same.
+
 ## Principles
 
 - **The Quran is the only religious source.** No hadith, tafsir narrations, other books or

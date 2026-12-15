@@ -65,6 +65,7 @@ export const tanzilUrl = (surah: number, ayah: number) => `https://tanzil.net/#$
 
 // ---------------------------------------------------------------------------
 // Full surahs and search are loaded on demand from /public/quran.
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export interface SurahFile {
   n: number;
@@ -77,7 +78,7 @@ export function loadSurah(n: number): Promise<SurahFile> {
   if (!surahCache.has(n)) {
     surahCache.set(
       n,
-      fetch(`/quran/surah/${n}.json`).then((r) => {
+      fetch(`${BASE}/quran/surah/${n}.json`).then((r) => {
         if (!r.ok) throw new Error(`Could not load surah ${n}`);
         return r.json();
       }),
@@ -99,7 +100,7 @@ export type SearchRow = [number, number, string, string, string];
 let searchIndex: Promise<SearchRow[]> | null = null;
 export function loadSearchIndex(): Promise<SearchRow[]> {
   if (!searchIndex) {
-    searchIndex = fetch("/quran/search.json").then((r) => {
+    searchIndex = fetch(`${BASE}/quran/search.json`).then((r) => {
       if (!r.ok) throw new Error("Could not load search index");
       return r.json();
     });
