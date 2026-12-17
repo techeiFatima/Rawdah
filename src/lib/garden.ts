@@ -49,20 +49,48 @@ export type MilestoneKey =
   | "bench"
   | "gate"
   | "birds"
-  | "pavilion";
+  | "pavilion"
+  | "pomegranate"
+  | "grapevine"
+  | "palms"
+  | "fig";
 
 /** Garden structures that appear as overall participation grows. */
 export const MILESTONES: { key: MilestoneKey; at: number }[] = [
   { key: "path", at: 0 },
   { key: "hedges", at: 3 },
+  { key: "pomegranate", at: 5 },
   { key: "wall", at: 8 },
+  { key: "grapevine", at: 11 },
   { key: "arcade", at: 16 },
+  { key: "palms", at: 20 },
   { key: "lanterns", at: 24 },
+  { key: "fig", at: 28 },
   { key: "bench", at: 32 },
   { key: "gate", at: 45 },
   { key: "birds", at: 60 },
   { key: "pavilion", at: 85 },
 ];
+
+/**
+ * The orchard: fruit-bearing plants the Quran mentions, planted as overall
+ * participation grows. Each is young when it appears and bears fruit that can
+ * be gathered from `fruitAt` acts of care onward.
+ */
+export const ORCHARD = {
+  pomegranate: { at: 5, fruitAt: 9 },
+  grapevine: { at: 11, fruitAt: 15 },
+  palms: { at: 20, fruitAt: 26 },
+  fig: { at: 28, fruitAt: 34 },
+} as const;
+export type OrchardKey = keyof typeof ORCHARD;
+
+/** 0 = not planted, between 0 and 1 while young, 1 = bearing fruit. */
+export function orchardGrowth(key: OrchardKey, total: number, planted: boolean): number {
+  const { at, fruitAt } = ORCHARD[key];
+  if (!planted && total < at) return 0;
+  return Math.min(1, Math.max(0.35, 0.35 + (0.65 * (total - at)) / (fruitAt - at)));
+}
 
 export function milestonesFor(total: number): Set<MilestoneKey> {
   return new Set(MILESTONES.filter((m) => total >= m.at).map((m) => m.key));

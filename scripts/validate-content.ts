@@ -20,11 +20,14 @@
  *     appear verbatim in the translation of that lesson's displayed verses, so
  *     no words are attributed to the Quran that it does not contain.
  *  6. Source policy — explanations may not cite hadith or other books.
+ *  7. Garden signs — each referenced verse exists and contains the Arabic word
+ *     for the thing it is attached to (pomegranate, bee, moon, …).
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { LESSONS } from "../src/content/lessons";
 import { ELEMENTS } from "../src/content/elements";
+import { SIGNS } from "../src/content/signs";
 import {
   ROOT,
   SOURCE_DIR,
@@ -269,8 +272,26 @@ for (const lesson of LESSONS) {
 ok("No hadith, tafsir narrations or other books cited in lesson content");
 
 // ---------------------------------------------------------------------------
+console.log("\n7. Signs in the garden mention what they are attached to");
+const signErrorsBefore = errors.length;
+for (const sign of Object.values(SIGNS)) {
+  const { surah, from, to } = sign.ref;
+  const texts: string[] = [];
+  for (let a = from; a <= to; a++) {
+    const t = ar.get(`${surah}:${a}`);
+    if (!t) fail(`Sign ${sign.key}: verse ${surah}:${a} does not exist`);
+    else texts.push(t);
+  }
+  const hay = normalizeArabic(texts.join(" "));
+  if (!hay.includes(normalizeArabic(sign.word)))
+    fail(`Sign ${sign.key}: ${surah}:${from}-${to} does not contain “${sign.word}”`);
+  for (const l of ["en", "ar", "fa"] as const) if (!sign.name[l]) fail(`Sign ${sign.key}: missing ${l} name`);
+}
+if (errors.length === signErrorsBefore) ok(`${Object.keys(SIGNS).length} garden signs reference existing verses that contain their word`);
+
+// ---------------------------------------------------------------------------
 async function online() {
-  console.log("\n7. Online cross-check with api.quran.com (text_uthmani)");
+  console.log("\n8. Online cross-check with api.quran.com (text_uthmani)");
   const keys = Object.keys(lessonData.verses);
   let mismatches = 0;
   for (const key of keys) {

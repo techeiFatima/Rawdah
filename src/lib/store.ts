@@ -7,6 +7,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { LESSONS_BY_ID } from "@/content/lessons";
 import type { ElementKey, Lang } from "@/content/types";
+import type { SignKey } from "@/content/signs";
 import { localDateKey, type DateKey, type Season, type TimeOfDay } from "./date";
 import {
   careKey,
@@ -59,6 +60,10 @@ export interface RawdahData {
   favorites: string[];
   journal: JournalEntry[];
   events: GardenEvent[];
+  /** Fruit gathered today (ids of ripe fruit). Fresh fruit ripens each day. */
+  harvest?: { date: DateKey; picked: string[] };
+  /** Garden signs found, with the date each was first found. */
+  signs?: Partial<Record<SignKey, DateKey>>;
 }
 
 export interface GrowthResult {
@@ -78,6 +83,10 @@ interface Actions {
   updateJournal: (id: string, text: string) => void;
   deleteJournal: (id: string) => void;
   importData: (data: unknown) => boolean;
+  /** Gather a ripe fruit. Returns false if it was already gathered today. */
+  gather: (fruitId: string, date?: DateKey) => boolean;
+  /** Record that a sign was found. Returns true the first time. */
+  discoverSign: (sign: SignKey, date?: DateKey) => boolean;
   resetAll: () => void;
 }
 
@@ -106,6 +115,8 @@ const initialData = (): RawdahData => ({
   favorites: [],
   journal: [],
   events: [],
+  harvest: { date: "", picked: [] },
+  signs: {},
 });
 
 const uid = () =>
@@ -212,6 +223,21 @@ export const useRawdah = create<RawdahData & Actions>()(
         return true;
       },
 
+      gather: (fruitId, date = localDateKey()) => {
+        const h = get().harvest;
+        const picked = h && h.date === date ? h.picked : [];
+        if (picked.includes(fruitId)) return false;
+        set({ harvest: { date, picked: [...picked, fruitId] } });
+        return true;
+      },
+
+      discoverSign: (sign, date = localDateKey()) => {
+        const signs = get().signs ?? {};
+        if (signs[sign]) return false;
+        set({ signs: { ...signs, [sign]: date } });
+        return true;
+      },
+
       resetAll: () => set(initialData()),
     }),
     {
@@ -232,6 +258,8 @@ export const useRawdah = create<RawdahData & Actions>()(
         favorites: s.favorites,
         journal: s.journal,
         events: s.events,
+        harvest: s.harvest,
+        signs: s.signs,
       }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<RawdahData>;
@@ -255,5 +283,7 @@ export function exportData(): RawdahData {
     favorites: s.favorites,
     journal: s.journal,
     events: s.events,
+    harvest: s.harvest,
+    signs: s.signs,
   };
 }

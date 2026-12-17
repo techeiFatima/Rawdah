@@ -108,3 +108,34 @@ test("unknown lesson and surah show the not-found page", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "This path leads nowhere" })).toBeVisible();
   }
 });
+
+test("garden signs: gather ripe fruit and read the verse that mentions it", async ({ page }) => {
+  await onboard(page);
+  // Seed enough participation for the pomegranate tree to bear fruit.
+  await page.evaluate(() => {
+    const raw = JSON.parse(localStorage.getItem("rawdah:v1")!);
+    for (let i = 0; i < 12; i++) {
+      const date = `2026-01-${String(i + 1).padStart(2, "0")}`;
+      raw.state.care[`${date}|patience|read`] = { date, lessonId: "patience", action: "read", element: "olive", at: 1 };
+    }
+    raw.state.prefs.timeMode = "day";
+    raw.state.prefs.weatherMode = "clear";
+    localStorage.setItem("rawdah:v1", JSON.stringify(raw));
+  });
+  await page.reload();
+  const ripe = page.getByRole("button", { name: "Ripe Pomegranates" });
+  await expect(ripe).toHaveCount(4);
+  await ripe.first().dispatchEvent("click");
+
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toContainText("Ar-Rahman · 55:68");
+  await expect(sheet).toContainText("In both of them are fruit and palm trees and pomegranates.");
+  await page.keyboard.press("Escape");
+
+  // Gathered fruit stays gathered for the day, and the sign is remembered.
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Ripe Pomegranates" })).toHaveCount(3);
+  await page.getByRole("button", { name: "Signs and basket" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Pomegranates");
+  await expect(page.getByRole("dialog").getByRole("img", { name: "Pomegranates" })).toHaveCount(1);
+});

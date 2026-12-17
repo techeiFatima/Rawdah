@@ -1,3 +1,4 @@
+import { SignHit } from "./Orchard";
 import { memo } from "react";
 import type { Season, TimeOfDay } from "@/lib/date";
 import { rng } from "./palette";
@@ -50,7 +51,17 @@ function Bird({ s = 1, dark }: { s?: number; dark: boolean }) {
   );
 }
 
-export const Birds = memo(function Birds({ flocks, time }: { flocks: number; time: TimeOfDay }) {
+export const Birds = memo(function Birds({
+  flocks,
+  time,
+  label,
+  onActivate,
+}: {
+  flocks: number;
+  time: TimeOfDay;
+  label?: string;
+  onActivate?: (e: { clientX: number; clientY: number }) => void;
+}) {
   if (time === "night") return null;
   const groups = [
     { y: 200, d: 48, delay: 0, n: 5 },
@@ -58,14 +69,17 @@ export const Birds = memo(function Birds({ flocks, time }: { flocks: number; tim
     { y: 260, d: 55, delay: 38, n: 4 },
   ].slice(0, flocks);
   return (
-    <g pointerEvents="none">
+    <g>
       {groups.map((g, gi) => (
         <g key={gi} className="g-fly" style={{ animationDuration: `${g.d}s`, animationDelay: `-${g.delay}s` }}>
+          <SignHit label={label ?? ""} onActivate={onActivate}>
+          <rect x="-20" y={g.y - 30} width={g.n * 26 + 30} height="80" fill="transparent" />
           {Array.from({ length: g.n }, (_, i) => (
             <g key={i} transform={`translate(${i * 26 - (i % 2) * 8} ${g.y + Math.abs(i - 2) * 12})`}>
               <Bird s={0.8 + (i % 3) * 0.15} dark={time === "dusk"} />
             </g>
           ))}
+          </SignHit>
         </g>
       ))}
     </g>

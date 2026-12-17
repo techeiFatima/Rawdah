@@ -4,6 +4,7 @@
  * Every season has its own flowers, so the garden is never colourless.
  * Original artwork; flower choices are artistic, not symbolic claims.
  */
+import { SignHit } from "./Orchard";
 import { memo, type ReactNode } from "react";
 import type { Season } from "@/lib/date";
 import { depth, rng } from "./palette";
@@ -332,7 +333,7 @@ export const CloudShadows = memo(function CloudShadows() {
 });
 
 /** A few bees busy among the flowers. */
-export const Bees = memo(function Bees() {
+export const Bees = memo(function Bees({ label, onActivate }: { label?: string; onActivate?: (e: { clientX: number; clientY: number }) => void }) {
   const spots: Pt[] = [
     [180, 590],
     [1090, 580],
@@ -342,15 +343,18 @@ export const Bees = memo(function Bees() {
     [880, 640],
   ];
   return (
-    <g aria-hidden pointerEvents="none">
+    <g>
       {spots.map(([x, y], i) => (
         <g key={i} transform={`translate(${x} ${y})`}>
-          <g className="g-wander" style={{ animationDuration: `${7 + i * 1.3}s`, animationDelay: `${-i * 1.7}s` }}>
-            <g className="g-bob" style={{ animationDuration: "0.6s" }}>
-              <ellipse cx="0" cy="0" rx="4.2" ry="3" fill="#f2b51c" />
-              <path d="M-1 -2.8 V2.8 M1.6 -2.6 V2.6" stroke="#3a2a10" strokeWidth="1.1" />
-              <ellipse cx="-1" cy="-4" rx="3" ry="2" fill="#ffffff" opacity="0.75" className="g-flutter" />
-            </g>
+          <g className="g-wander" style={{ animationDuration: `${11 + i * 1.6}s`, animationDelay: `${-i * 1.7}s` }}>
+            <SignHit label={label ?? ""} onActivate={onActivate}>
+              <circle r="28" fill="transparent" />
+              <g className="g-bob" style={{ animationDuration: "0.6s" }}>
+                <ellipse cx="0" cy="0" rx="4.2" ry="3" fill="#f2b51c" />
+                <path d="M-1 -2.8 V2.8 M1.6 -2.6 V2.6" stroke="#3a2a10" strokeWidth="1.1" />
+                <ellipse cx="-1" cy="-4" rx="3" ry="2" fill="#ffffff" opacity="0.75" className="g-flutter" />
+              </g>
+            </SignHit>
           </g>
         </g>
       ))}

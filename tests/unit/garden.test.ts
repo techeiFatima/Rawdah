@@ -12,6 +12,7 @@ import {
   type CareAction,
   type CareRecord,
 } from "@/lib/garden";
+import { ORCHARD, milestonesFor, orchardGrowth } from "@/lib/garden";
 import { localDateKey, seasonFor } from "@/lib/date";
 
 const rec = (date: string, lessonId: string, action: CareAction): [string, CareRecord] => {
@@ -100,5 +101,18 @@ describe("dates", () => {
   it("flips seasons by hemisphere", () => {
     expect(seasonFor(0, "north")).toBe("winter");
     expect(seasonFor(0, "south")).toBe("summer");
+  });
+});
+
+describe("orchard", () => {
+  it("plants each fruit tree at its threshold and never shrinks it below young", () => {
+    expect(milestonesFor(4).has("pomegranate")).toBe(false);
+    expect(milestonesFor(5).has("pomegranate")).toBe(true);
+    expect(orchardGrowth("pomegranate", 5, true)).toBeCloseTo(0.35);
+    expect(orchardGrowth("pomegranate", ORCHARD.pomegranate.fruitAt, true)).toBe(1);
+    expect(orchardGrowth("pomegranate", 200, true)).toBe(1);
+    // already planted (shown from history) stays at least young
+    expect(orchardGrowth("fig", 3, true)).toBeCloseTo(0.35);
+    expect(orchardGrowth("fig", 3, false)).toBe(0);
   });
 });

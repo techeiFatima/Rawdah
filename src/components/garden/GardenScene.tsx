@@ -1,7 +1,10 @@
 "use client";
 import { LightMotes, SunRays, Vignette } from "./Majesty";
 import { BLOOMS, BeechGrove, Bees, CloudShadows, FlowerRibbon, FramingTrees, PathBorders, RIBBONS } from "./Flowers";
-import { memo, type KeyboardEvent, type ReactNode } from "react";
+import { memo, useState, type KeyboardEvent, type ReactNode } from "react";
+import type { SignKey } from "@/content/signs";
+import { orchardGrowth, type OrchardKey } from "@/lib/garden";
+import { Ants, DatePalm, FigTree, Grapevine, FruitShape, Hoopoe, OrchardDefs, PomegranateTree, RipeFruit, SignHit } from "./Orchard";
 import type { ElementKey } from "@/content/types";
 import type { GardenSnapshot } from "@/lib/garden";
 import type { GardenEnvironment } from "@/lib/hooks";
@@ -90,7 +93,47 @@ interface SceneProps {
   onSelect?: (t: GardenTarget) => void;
   highlight?: ElementKey | "seedling" | null;
   title?: string;
+  /** Garden signs: ripe fruit, creatures and sky that open a verse. */
+  signs?: SceneSigns;
 }
+
+export type SignActivate = (sign: SignKey, at: { clientX: number; clientY: number }, fruitId?: string) => void;
+export interface SceneSigns {
+  onSign: SignActivate;
+  /** Fruit already gathered today. */
+  picked: string[];
+  /** Seed that changes each day (where the hoopoe walks). */
+  day: number;
+  names: Record<SignKey, string>;
+  ripe: Record<SignKey, string>;
+  shake: string;
+}
+
+/** Where the orchard grows. */
+export const ORCHARD_SPOTS: Record<OrchardKey, [number, number][]> = {
+  pomegranate: [[1355, 880]],
+  grapevine: [[540, 815]],
+  palms: [
+    [1350, 612],
+    [1540, 640],
+  ],
+  fig: [[430, 640]],
+};
+
+/** Ripe fruit positions (local, unscaled) on each kind of plant. */
+const RIPE_AT: Record<string, [number, number][]> = {
+  pomegranate: [[-50, -100], [30, -92], [-6, -146], [62, -126]],
+  fig: [[-70, -120], [50, -132], [0, -172], [104, -116]],
+  grape: [[-62, -156], [-14, -158], [36, -156], [78, -158]],
+  olive: [[-84, -148], [40, -160], [-12, -204], [104, -128]],
+  fruit: [[-46, -118], [34, -108], [0, -160]],
+};
+
+const HOOPOE_SPOTS: [number, number][] = [
+  [660, 702],
+  [1010, 712],
+  [612, 872],
+];
 
 function Hit({
   id,
@@ -146,7 +189,9 @@ export const GardenScene = memo(function GardenScene({
   onSelect,
   highlight,
   title,
+  signs,
 }: SceneProps) {
+  const [shaken, setShaken] = useState<Record<number, number>>({});
   const { time, season, rain } = env;
   const pal = SEASON[season];
   const sky = SKY[time];
@@ -376,13 +421,145 @@ export const GardenScene = memo(function GardenScene({
       ),
     );
 
+  // ---------------------------------------------------------------------------
+  // Orchard and garden signs
+  const live = interactive && signs ? signs : undefined;
+  const picked = new Set(signs?.picked ?? []);
+  const ripe = (kind: SignKey, id: string, x: number, y: number, s: number, i: number, sortY: number) => {
+    const fruitId = `${kind}:${id}`;
+    if (picked.has(fruitId)) return;
+    push(
+      sortY + 0.5 + i * 0.01,
+      fruitId,
+      <g key={fruitId} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+        <RipeFruit kind={kind} s={s} label={live?.ripe[kind] ?? ""} delay={-i * 0.7} onPick={live ? (e) => live.onSign(kind, e, fruitId) : undefined} />
+      </g>,
+    );
+  };
+  const total = snap.total;
+  const hasM = (k: OrchardKey) => m.has(k);
+
+  ORCHARD_SPOTS.pomegranate.forEach(([x, y], i) => {
+    if (!hasM("pomegranate")) return;
+    const g = orchardGrowth("pomegranate", total, true);
+    const d = depth(y);
+    push(y, `pom-${i}`, <g key={`pom-${i}`} transform={`translate(${x} ${y}) scale(${d.toFixed(2)})`}><PomegranateTree g={g} foliage={["#2c5a26", "#3f7a31", "#79ab45"]} flowers={season === "spring" || season === "summer"} /></g>);
+    if (g >= 1) RIPE_AT.pomegranate.forEach(([fx, fy], j) => ripe("pomegranate", `${i}-${j}`, x + fx * d * g, y + fy * d * g, d * 1.15, j, y));
+  });
+  ORCHARD_SPOTS.fig.forEach(([x, y], i) => {
+    if (!hasM("fig")) return;
+    const g = orchardGrowth("fig", total, true);
+    const d = depth(y);
+    push(y, `fig-${i}`, <g key={`fig-${i}`} transform={`translate(${x} ${y}) scale(${d.toFixed(2)})`}><FigTree g={g} foliage={pal.foliage} /></g>);
+    if (g >= 1) RIPE_AT.fig.forEach(([fx, fy], j) => ripe("fig", `${i}-${j}`, x + fx * d * g, y + fy * d * g, d * 1.15, j, y));
+  });
+  ORCHARD_SPOTS.grapevine.forEach(([x, y], i) => {
+    if (!hasM("grapevine")) return;
+    const g = orchardGrowth("grapevine", total, true);
+    const d = depth(y);
+    push(y, `vine-${i}`, <g key={`vine-${i}`} transform={`translate(${x} ${y}) scale(${d.toFixed(2)})`}><Grapevine g={g} leaf={["#3f7a2c", "#5e9a38", "#8cc152"]} /></g>);
+    if (g >= 1) RIPE_AT.grape.forEach(([fx, fy], j) => ripe("grape", `${i}-${j}`, x + fx * d, y + fy * d, d * 1.25, j, y));
+  });
+  if (hasM("palms")) {
+    const g = orchardGrowth("palms", total, true);
+    ORCHARD_SPOTS.palms.forEach(([x, y], i) => {
+      const d = depth(y);
+      const h = i ? 260 : 300;
+      const shakeAt = shaken[i];
+      const crown: [number, number] = [x, y - h * g * d];
+      push(
+        y,
+        `palm-${i}`,
+        <g key={`palm-${i}`}>
+          <SignHit label={live && g >= 1 ? live.shake : ""} onActivate={live && g >= 1 ? () => setShaken((p) => ({ ...p, [i]: Date.now() })) : undefined}>
+            <g transform={`translate(${x} ${y}) scale(${d.toFixed(2)})`}>
+              <DatePalm key={shakeAt ?? 0} g={g} h={h} shaking={!!shakeAt} />
+              {g >= 1 && (
+                <g fill="transparent">
+                  <rect x="-24" y={-h * g} width="48" height={h * g} />
+                  <circle cy={-h * g} r={90 * g} />
+                </g>
+              )}
+              {g >= 1 && (
+                <g transform={`translate(0 ${-h * g + 8})`}>
+                  {[-16, 4, 22].map((dx) => (
+                    <g key={dx} transform={`translate(${dx} 0)`}>
+                      <FruitShape kind="date" />
+                    </g>
+                  ))}
+                </g>
+              )}
+            </g>
+          </SignHit>
+        </g>,
+      );
+      // Shaking the palm drops ripe dates onto the grass below.
+      if (g >= 1 && shakeAt)
+        [-34, 26, 52].forEach((dx, j) => {
+          const id = `${i}-${j}`;
+          if (picked.has(`date:${id}`)) return;
+          const fy = y + 6 + j * 5;
+          push(
+            fy + 0.5,
+            `date:${id}`,
+            <g key={`date:${id}`} transform={`translate(${(x + dx * d).toFixed(1)} ${fy.toFixed(1)})`}>
+              <g className="g-drop" style={{ ["--from" as string]: `${(crown[1] - fy).toFixed(0)}px`, animationDelay: `${j * 0.12}s` }}>
+                <RipeFruit kind="date" s={d * 1.2} label={live?.ripe.date ?? ""} onPick={live ? (e) => live.onSign("date", e, `date:${id}`) : undefined} />
+              </g>
+            </g>,
+          );
+        });
+    });
+  }
+
+  // Ripe fruit on the virtue trees
+  if (st.fruit >= 2) {
+    const count = [1, 1, 2, 3, 3][st.fruit];
+    const scale = [0.38, 0.6, 0.72, 0.82, 0.92][st.fruit];
+    ([[1110, 690], [1240, 655], [985, 650]] as [number, number][]).slice(0, count).forEach(([x, y], i) => {
+      const sc = scale * depth(y) * (i === 0 ? 1 : 0.88);
+      RIPE_AT.fruit.forEach(([fx, fy], j) => ripe("fruit", `${i}-${j}`, x + fx * sc, y + fy * sc, depth(y) * 1.1, j, 690));
+    });
+  }
+  if (st.olive >= 3) {
+    const [x, y] = ANCHORS.olive;
+    const sc = depth(y) * [0, 0.42, 0.62, 0.82, 1][st.olive];
+    RIPE_AT.olive.forEach(([fx, fy], j) => ripe("olive", `0-${j}`, x + fx * sc, y + fy * sc, depth(y) * 1.2, j, y));
+  }
+
+  // Visitors
+  if (live || !interactive) {
+    const day = signs?.day ?? 0;
+    if (time !== "night" && !rain && total >= 1) {
+      const [hx, hy] = HOOPOE_SPOTS[day % HOOPOE_SPOTS.length];
+      push(
+        hy,
+        "hoopoe",
+        <g key="hoopoe" transform={`translate(${hx} ${hy}) scale(${(depth(hy) * 1.15).toFixed(2)})`}>
+          <Hoopoe label={live?.names.hoopoe ?? ""} onActivate={live ? (e) => live.onSign("hoopoe", e) : undefined} />
+        </g>,
+      );
+    }
+    if (season !== "winter" && !rain) {
+      push(
+        912,
+        "ants",
+        <g key="ants" transform={`translate(1010 912) scale(${depth(912).toFixed(2)})`}>
+          <Ants label={live?.names.ant ?? ""} onActivate={live ? (e) => live.onSign("ant", e) : undefined} />
+        </g>,
+      );
+    }
+  }
+
   // Ribbons of flowers and framing trees, depth-sorted with everything else.
   const bloom = BLOOMS[season];
   RIBBONS.forEach((spec) =>
     push(
       Math.max(...spec.points.map((p) => p[1])) - 10,
       spec.id,
-      <FlowerRibbon key={spec.id} spec={spec} bloom={bloom} wind />,
+      <g key={spec.id} data-ribbon>
+        <FlowerRibbon spec={spec} bloom={bloom} wind />
+      </g>,
     ),
   );
   push(700, "frame-trees", <FramingTrees key="frame-trees" season={season} sway />);
@@ -408,8 +585,20 @@ export const GardenScene = memo(function GardenScene({
     >
       <StructureDefs />
       <WaterDefs time={time} />
+      <OrchardDefs />
 
-      <Sky time={time} rain={rain} />
+      <Sky
+        time={time}
+        rain={rain}
+        signs={
+          live && {
+            sunLabel: time === "night" ? live.names.moon : live.names.sun,
+            cloudLabel: rain ? live.names.rain : live.names.clouds,
+            onSun: (e) => live.onSign(time === "night" ? "moon" : "sun", e),
+            onCloud: (e) => live.onSign(rain ? "rain" : "clouds", e),
+          }
+        }
+      />
       {m.has("pavilion") && <Pavilion />}
       <Ground season={pal} snow={season === "winter" && rain} />
       <BeechGrove season={season} sway />
@@ -493,9 +682,9 @@ export const GardenScene = memo(function GardenScene({
       ))}
 
       {(time === "day" || time === "dawn") && !rain && <CloudShadows />}
-      {showDayLife && season !== "winter" && <Bees />}
+      {showDayLife && season !== "winter" && <Bees label={live?.names.bee} onActivate={live ? (e) => live.onSign("bee", e) : undefined} />}
       {showDayLife && <Butterflies count={Math.min(8, 1 + flowering)} />}
-      {!rain && <Birds flocks={m.has("birds") ? 3 : 1} time={time} />}
+      {!rain && <Birds flocks={m.has("birds") ? 3 : 1} time={time} label={live?.names.birds} onActivate={live ? (e) => live.onSign("birds", e) : undefined} />}
       <DriftingLeaves season={season} />
       {!rain && <SunRays time={time} />}
       {!rain && time !== "night" && <LightMotes time={time} />}

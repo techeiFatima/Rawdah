@@ -1,3 +1,4 @@
+import { SignHit } from "./Orchard";
 import { memo } from "react";
 import type { TimeOfDay } from "@/lib/date";
 import { SKY, rng } from "./palette";
@@ -23,7 +24,18 @@ function Cloud({ x, y, s, color, opacity }: { x: number; y: number; s: number; c
   );
 }
 
-export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: boolean }) {
+type Activate = (e: { clientX: number; clientY: number }) => void;
+
+export const Sky = memo(function Sky({
+  time,
+  rain,
+  signs,
+}: {
+  time: TimeOfDay;
+  rain: boolean;
+  /** Tap targets for the sun / moon and the clouds. */
+  signs?: { sunLabel: string; cloudLabel: string; onSun: Activate; onCloud: Activate };
+}) {
   const p = SKY[time];
   const [sx, sy] = SUN_POS[time];
   const r = rng(7);
@@ -92,8 +104,9 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
       )}
 
       {!rain && (
-        <g>
-          <circle cx={sx} cy={sy} r={time === "night" ? 150 : 230} fill="url(#sun-glow)" />
+        <SignHit label={signs?.sunLabel ?? ""} onActivate={signs?.onSun}>
+          <circle cx={sx} cy={sy} r={time === "night" ? 150 : 230} fill="url(#sun-glow)" pointerEvents="none" />
+          <circle cx={sx} cy={sy} r="80" fill="transparent" />
           {time === "night" ? (
             <g>
               <circle cx={sx} cy={sy} r="46" fill={p.sun} />
@@ -104,13 +117,15 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
           ) : (
             <circle cx={sx} cy={sy} r={time === "day" ? 52 : 64} fill={p.sun} />
           )}
-        </g>
+        </SignHit>
       )}
 
       <g>
         {clouds.map((c, i) => (
           <g key={i} className="g-drift" style={{ animationDuration: `${c.d}s`, animationDelay: `-${c.d / 2}s` }}>
-            <Cloud x={c.x} y={c.y} s={c.s} color={cloudColor} opacity={cloudOpacity} />
+            <SignHit label={signs?.cloudLabel ?? ""} onActivate={signs?.onCloud}>
+              <Cloud x={c.x} y={c.y} s={c.s} color={cloudColor} opacity={cloudOpacity} />
+            </SignHit>
           </g>
         ))}
       </g>
