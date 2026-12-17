@@ -140,8 +140,6 @@ export const Sky = memo(function Sky({ time, rain }: { time: TimeOfDay; rain: bo
           [1250, 505, 52],
           [1360, 512, 66],
           [1530, 508, 74],
-          [610, 512, 34],
-          [1010, 510, 38],
         ].map(([x, y, r], i) => (
           <g key={i}>
             <ellipse cx={x} cy={y} rx={r} ry={r * 0.5} fill={p.midHill} />

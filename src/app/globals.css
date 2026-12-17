@@ -345,3 +345,14 @@ html[dir="rtl"] .font-display {
   background-clip: text;
   color: transparent;
 }
+
+/* Wind rippling through the flower ribbons */
+@keyframes wind {
+  0%, 100% { transform: rotate(-2.5deg) skewX(-3deg); }
+  50% { transform: rotate(3deg) skewX(3deg); }
+}
+.g-wind {
+  animation: wind 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}

@@ -1,5 +1,6 @@
 "use client";
 import { LightMotes, SunRays, Vignette } from "./Majesty";
+import { BLOOMS, BeechGrove, Bees, CloudShadows, FlowerRibbon, FramingTrees, PathBorders, RIBBONS } from "./Flowers";
 import { memo, type KeyboardEvent, type ReactNode } from "react";
 import type { ElementKey } from "@/content/types";
 import type { GardenSnapshot } from "@/lib/garden";
@@ -375,6 +376,17 @@ export const GardenScene = memo(function GardenScene({
       ),
     );
 
+  // Ribbons of flowers and framing trees, depth-sorted with everything else.
+  const bloom = BLOOMS[season];
+  RIBBONS.forEach((spec) =>
+    push(
+      Math.max(...spec.points.map((p) => p[1])) - 10,
+      spec.id,
+      <FlowerRibbon key={spec.id} spec={spec} bloom={bloom} wind />,
+    ),
+  );
+  push(700, "frame-trees", <FramingTrees key="frame-trees" season={season} sway />);
+
   items.sort((a, b) => a.y - b.y);
 
   const flowering =
@@ -400,6 +412,7 @@ export const GardenScene = memo(function GardenScene({
       <Sky time={time} rain={rain} />
       {m.has("pavilion") && <Pavilion />}
       <Ground season={pal} snow={season === "winter" && rain} />
+      <BeechGrove season={season} sway />
 
       {st.river >= 0 ? (
         <Hit
@@ -473,11 +486,14 @@ export const GardenScene = memo(function GardenScene({
       )}
 
       <GardenPath style={pathStyle} paved={m.has("hedges")} plaza={st.fountain >= 1} />
+      <PathBorders bloom={bloom} wind plaza={st.fountain >= 1} />
 
       {items.map((it) => (
         <g key={it.key}>{it.node}</g>
       ))}
 
+      {(time === "day" || time === "dawn") && !rain && <CloudShadows />}
+      {showDayLife && season !== "winter" && <Bees />}
       {showDayLife && <Butterflies count={Math.min(8, 1 + flowering)} />}
       {!rain && <Birds flocks={m.has("birds") ? 3 : 1} time={time} />}
       <DriftingLeaves season={season} />
